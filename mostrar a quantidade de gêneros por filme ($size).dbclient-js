@@ -1,0 +1,11 @@
+// Active: 1775581402489@@db_paola@null@sample_mflix
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $project: {
+      titulo: "$title",
+      quantidadeGeneros: {
+        $size: { $ifNull: ["$genres", []] }
+      }
+    }
+  }
+])

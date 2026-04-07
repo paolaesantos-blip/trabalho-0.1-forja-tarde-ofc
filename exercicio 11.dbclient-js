@@ -1,0 +1,19 @@
+// Active: 1775581402489@@db_paola@null@sample_mflix
+//11.Filmes acima da média global 
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $setWindowFields: {
+      output: {
+        avgGlobal: {
+          $avg: "$rating",
+          window: { documents: ["unbounded", "unbounded"] }
+        }
+      }
+    }
+  },
+  {
+    $match: {
+      $expr: { $gt: ["$rating", "$avgGlobal"] }
+    }
+  }
+])

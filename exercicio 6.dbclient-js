@@ -1,0 +1,22 @@
+// Active: 1775581402489@@db_paola@null@sample_mflix
+//6. Mostrar quantidade de gêneros por filme ($size)  
+db("sample_mflix").collection("movies").aggregate([
+    {
+  
+    $project: {
+      titulo: 1,
+      quantidadeGeneros: { $size: "$generos" }
+    }
+  }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $project: {
+      titulo: 1,
+      quantidadeGeneros: {
+        $size: { $ifNull: ["$generos", []] }
+      }
+    }
+  }
+]);

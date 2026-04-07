@@ -1,0 +1,15 @@
+// Active: 1775581402489@@db_paola@null@sample_mflix
+db("sample_flix").collection("movies").aggregate([
+  {
+    $match: {
+      $expr: { $gt: [{ $size: "$languages" }, 1] }
+    }
+  },
+  {
+    $project: {
+      title: 1,       // nome do filme
+      languages: 1,   // lista de idiomas
+      _id: 0          // oculta o _id
+    }
+  }
+]);

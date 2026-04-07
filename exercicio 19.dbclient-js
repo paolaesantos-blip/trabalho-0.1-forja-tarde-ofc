@@ -1,0 +1,12 @@
+// Active: 1775581402489@@db_paola@null@sample_mflix
+// Buscar filmes com mais de 1 idioma
+db("sample_flix").collection("movies").aggregate([
+  {
+    $match: {
+      $expr: { $gt: [{ $size: "$languages" }, 1] }
+    }
+  },
+  {
+    $count: "total"
+  }
+]);

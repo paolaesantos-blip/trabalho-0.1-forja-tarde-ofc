@@ -1,0 +1,26 @@
+// Active: 1775581402489@@db_paola@null@sample_mflix
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $setWindowFields: {
+      output: {
+        avgGlobal: {
+          $avg: "$imdb.rating",
+          window: { documents: ["unbounded", "unbounded"] }
+        }
+      }
+    }
+  },
+  {
+    $match: {
+      $expr: { $gt: ["$imdb.rating", "$avgGlobal"] }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      titulo: "$title",
+      rating: "$imdb.rating",
+      avgGlobal: 1
+    }
+  }
+])
